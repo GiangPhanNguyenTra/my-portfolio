@@ -1,174 +1,184 @@
 "use client";
 
-import { Mail, MapPin, Phone, Send } from "lucide-react";
-import { motion } from "framer-motion";
-import { LinkedInIcon } from "@/components/icons/LinkedInIcon";
+import { useState, type FormEvent } from "react";
+import { Send } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
+import { Toast } from "@/components/ui/Toast";
 import { siteConfig } from "@/config/site";
-import { fadeInUp, staggerContainer } from "@/lib/utils";
 
 type ContactSectionProps = {
   t: (key: string) => string;
 };
 
-const contactItems = (t: (key: string) => string) => [
+type FormValues = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+};
+
+const INITIAL_FORM: FormValues = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+};
+
+const CONTACT_CHANNELS = [
   {
-    label: "Email",
-    value: siteConfig.emailText,
+    badge: "@",
+    highlight: true,
+    label: siteConfig.emailText,
     href: siteConfig.email,
-    Icon: Mail,
+    external: false,
   },
   {
-    label: "LinkedIn",
-    value: "phan-nguyen-tra-giang",
-    href: siteConfig.linkedinUrl,
-    Icon: LinkedInIcon,
-  },
-  {
-    label: t("contact.phone"),
-    value: siteConfig.phoneText,
+    badge: "☎",
+    highlight: false,
+    label: siteConfig.phoneText,
     href: siteConfig.phoneHref,
-    Icon: Phone,
+    external: false,
   },
   {
-    label: t("contact.location"),
-    value: "Ho Chi Minh City, Vietnam",
-    href: undefined,
-    Icon: MapPin,
+    badge: "gh",
+    highlight: false,
+    label: siteConfig.githubLabel,
+    href: siteConfig.githubUrl,
+    external: true,
   },
-];
+] as const;
 
 export function ContactSection({ t }: ContactSectionProps) {
+  const [form, setForm] = useState<FormValues>(INITIAL_FORM);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setForm(INITIAL_FORM);
+    setToastMessage(t("contact.toastSent"));
+    window.setTimeout(() => setToastMessage(null), 3200);
+  };
+
   return (
-    <section id="contact" className="relative py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-        >
-          <motion.div variants={fadeInUp} className="mb-16 text-center">
-            <h2 className="inline-flex items-center text-3xl font-bold text-zinc-900 dark:text-white md:text-4xl">
-              <Mail className="mr-3 text-emerald-500" />
+    <section id="contact" className="py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid items-start gap-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">
+              {t("contact.eyebrow")}
+            </p>
+            <h2 className="mb-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">
               {t("contact.title")}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {t("contact.subtitle")}
+            <p className="mb-8 text-sm leading-relaxed text-muted sm:text-base">
+              {t("contact.desc")}
             </p>
-          </motion.div>
 
-          <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] xl:grid-cols-[0.78fr_1.22fr]">
-            <motion.div
-              variants={fadeInUp}
-              className="rounded-[2rem] border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 md:p-6"
-            >
-              <div className="mb-5 rounded-[1.5rem] border border-emerald-100 bg-emerald-50/70 p-4 dark:border-emerald-500/15 dark:bg-emerald-500/10 md:p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-400">
-                  {t("contact.connectTitle")}
-                </p>
-                <p className="mt-3 text-sm leading-7 text-zinc-700 dark:text-zinc-300 md:text-[15px]">
-                  {t("contact.connectDesc")}
-                </p>
-              </div>
+            <div className="space-y-3 font-mono text-sm">
+              {CONTACT_CHANNELS.map((channel) => (
+                <a
+                  key={channel.href}
+                  href={channel.href}
+                  target={channel.external ? "_blank" : undefined}
+                  rel={channel.external ? "noopener noreferrer" : undefined}
+                  className="surface-card flex items-center gap-3 rounded-xl p-4"
+                >
+                  <span
+                    className={
+                      channel.highlight
+                        ? "flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent)] font-bold text-[var(--accent-ink)]"
+                        : "elevated-pill flex h-9 w-9 items-center justify-center rounded-lg font-bold"
+                    }
+                  >
+                    {channel.badge}
+                  </span>
+                  <span className="truncate">{channel.label}</span>
+                </a>
+              ))}
+            </div>
+          </Reveal>
 
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                {contactItems(t).map(({ label, value, href, Icon }) => {
-                  const body = (
-                    <div className="group flex items-center gap-3 rounded-[1.35rem] border border-zinc-200 bg-zinc-50 p-3.5 transition-all duration-300 hover:border-emerald-400/50 hover:bg-white dark:border-zinc-800 dark:bg-zinc-950 dark:hover:bg-zinc-900 md:p-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-500 shadow-sm dark:bg-zinc-900">
-                        <Icon size={18} />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-zinc-500 dark:text-zinc-400">
-                          {label}
-                        </p>
-                        <p className="mt-1 break-words text-sm font-semibold leading-6 text-zinc-900 dark:text-white md:text-[15px]">
-                          {value}
-                        </p>
-                      </div>
-                    </div>
-                  );
-
-                  if (!href) {
-                    return <div key={label}>{body}</div>;
-                  }
-
-                  return (
-                    <a
-                      key={label}
-                      href={href}
-                      target={href.startsWith("http") ? "_blank" : undefined}
-                      rel={href.startsWith("http") ? "noreferrer" : undefined}
-                      className="block"
-                    >
-                      {body}
-                    </a>
-                  );
-                })}
-              </div>
-            </motion.div>
-
-            <motion.form
-              variants={fadeInUp}
-              className="rounded-[2rem] border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 md:p-7"
-            >
-              <div className="grid gap-5 md:grid-cols-2">
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
-                    {t("contact.name")}
+          <Reveal delay={0.08} className="surface-card rounded-3xl p-6 sm:p-8 lg:col-span-7">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">
+                    {t("contact.formName")}
                   </label>
                   <input
                     type="text"
-                    placeholder={t("contact.placeholder.name")}
-                    className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-zinc-900 outline-none transition-all placeholder:text-zinc-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/10 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                    required
+                    value={form.name}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, name: e.target.value }))
+                    }
+                    placeholder={t("contact.placeholderName")}
+                    className="elevated-pill w-full rounded-xl px-4 py-3 text-sm transition-colors focus:border-[var(--accent)] focus:outline-none"
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
-                    {t("contact.company")}
+                <div>
+                  <label className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">
+                    {t("contact.formEmail")}
                   </label>
                   <input
-                    type="text"
-                    placeholder={t("contact.placeholder.company")}
-                    className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-zinc-900 outline-none transition-all placeholder:text-zinc-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/10 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={(e) =>
+                      setForm((prev) => ({ ...prev, email: e.target.value }))
+                    }
+                    placeholder={t("contact.placeholderEmail")}
+                    className="elevated-pill w-full rounded-xl px-4 py-3 text-sm transition-colors focus:border-[var(--accent)] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="mt-5 space-y-2">
-                <label className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
-                  {t("contact.email")}
+              <div>
+                <label className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">
+                  {t("contact.formSubject")}
                 </label>
                 <input
-                  type="email"
-                  placeholder={t("contact.placeholder.email")}
-                  className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-zinc-900 outline-none transition-all placeholder:text-zinc-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/10 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                  type="text"
+                  required
+                  value={form.subject}
+                  onChange={(e) =>
+                    setForm((prev) => ({ ...prev, subject: e.target.value }))
+                  }
+                  placeholder={t("contact.placeholderSubject")}
+                  className="elevated-pill w-full rounded-xl px-4 py-3 text-sm transition-colors focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
 
-              <div className="mt-5 space-y-2">
-                <label className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
-                  {t("contact.message")}
+              <div>
+                <label className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">
+                  {t("contact.formMessage")}
                 </label>
                 <textarea
-                  rows={7}
-                  placeholder={t("contact.placeholder.message")}
-                  className="w-full resize-none rounded-[1.5rem] border border-zinc-200 bg-zinc-50 px-4 py-3 text-zinc-900 outline-none transition-all placeholder:text-zinc-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/10 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                  rows={4}
+                  required
+                  value={form.message}
+                  onChange={(e) =>
+                    setForm((prev) => ({ ...prev, message: e.target.value }))
+                  }
+                  placeholder={t("contact.placeholderMessage")}
+                  className="elevated-pill w-full resize-none rounded-xl px-4 py-3 text-sm transition-colors focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
 
               <button
-                type="button"
-                className="mt-6 inline-flex cursor-pointer items-center rounded-full bg-emerald-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-emerald-600"
+                type="submit"
+                className="accent-btn inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-8 py-3 font-display text-sm font-semibold sm:w-auto"
               >
-                {t("contact.send")}
-                <Send size={16} className="ml-2" />
+                <span>{t("contact.send")}</span>
+                <Send className="h-4 w-4" />
               </button>
-            </motion.form>
-          </div>
-        </motion.div>
+            </form>
+          </Reveal>
+        </div>
       </div>
+
+      <Toast message={toastMessage} />
     </section>
   );
 }

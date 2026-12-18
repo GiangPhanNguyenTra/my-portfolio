@@ -1,16 +1,16 @@
 export const siteConfig = {
-  title: "Phan Nguyễn Trà Giang | Fullstack Developer",
-  description: "Portfolio of Phan Nguyễn Trà Giang.",
+  brandPrefix: "yang",
+  brandSuffix: ".dev",
+  fullName: "Phan Nguyen Tra Giang",
+  title: "yang.dev — Phan Nguyen Tra Giang | Software Engineer",
+  description:
+    "Software Engineer with hands-on experience building end-to-end systems across web, mobile, backend, and AI-driven components.",
   githubUrl: "https://github.com/GiangPhanNguyenTra",
+  githubLabel: "github.com/GiangPhanNguyenTra",
   linkedinUrl: "https://www.linkedin.com/in/phan-nguyen-tra-giang-2496471b4/",
-  resumeUrl:
-    "https://drive.google.com/uc?export=download&id=1euVVupY390iof4-o_sNzG-3P6FyUn9tc",
   email: "mailto:pntg2903@gmail.com",
   emailText: "pntg2903@gmail.com",
-  phoneText: "0941 410 532",
-  phoneHref: "tel:0941410532",
-  whatsappHref: "https://wa.me/84941410532",
-  telegramText: "@Phluynhh",
-  telegramUrl: "https://t.me/Phluynhh",
-  location: "Vietnam",
+  phoneText: "0926200410",
+  phoneHref: "tel:0926200410",
+  location: "Ho Chi Minh City, Vietnam",
 } as const;

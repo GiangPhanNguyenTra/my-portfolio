@@ -1,132 +1,265 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import { ArrowRight, Code } from "lucide-react";
+import { useState, type CSSProperties } from "react";
+import { ProjectCaseStudyModal } from "@/components/modals/ProjectCaseStudyModal";
+import { AbstractSvgCover } from "@/components/ui/AbstractSvgCover";
+import { Reveal } from "@/components/ui/Reveal";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { siteConfig } from "@/config/site";
 import { projectsData } from "@/data/projects";
-import { fadeInUp, staggerContainer } from "@/lib/utils";
-import type { Project } from "@/types/portfolio";
+import { cn } from "@/lib/utils";
+import type {
+  Language,
+  ProjectFilterTag,
+  ProjectItem,
+} from "@/types/portfolio";
+
+type FilterValue = "all" | ProjectFilterTag;
 
 type ProjectsSectionProps = {
+  lang: Language;
   t: (key: string) => string;
-  projects?: Project[];
-  limit?: number;
-  showViewAll?: boolean;
-  showSubtitle?: boolean;
+  projects?: ProjectItem[];
+  enableOrbit?: boolean;
   showHeader?: boolean;
 };
 
+const FILTER_OPTIONS: {
+  value: FilterValue;
+  labelKey?: string;
+  label?: string;
+}[] = [
+  { value: "all", labelKey: "proj.filterAll" },
+  { value: "ai", label: "AI / ML" },
+  { value: "backend", label: "Backend" },
+  { value: "fullstack", label: "Fullstack" },
+  { value: "mobile", label: "Mobile" },
+];
+
+const ORBIT_PRESETS = [
+  { x: -340, y: -95, r: -8, z: 6 },
+  { x: 0, y: -125, r: 3, z: 4 },
+  { x: 340, y: -90, r: 7, z: 7 },
+  { x: 310, y: 120, r: -5, z: 8 },
+  { x: 0, y: 140, r: 2, z: 5 },
+  { x: -315, y: 118, r: 6, z: 9 },
+  { x: -165, y: 15, r: -3, z: 3 },
+];
+
 export function ProjectsSection({
+  lang,
   t,
   projects = projectsData,
-  limit = 4,
-  showViewAll = true,
-  showSubtitle = false,
+  enableOrbit = true,
   showHeader = true,
 }: ProjectsSectionProps) {
-  const router = useRouter();
-  const visibleProjects =
-    typeof limit === "number" ? projects.slice(0, limit) : projects;
-  const shouldShowViewAll = showViewAll;
+  const [filter, setFilter] = useState<FilterValue>("all");
+  const [viewMode, setViewMode] = useState<"orbit" | "grid">(
+    enableOrbit ? "orbit" : "grid",
+  );
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+    null,
+  );
+
+  const filteredProjects =
+    filter === "all"
+      ? projects
+      : projects.filter((project) => project.tags.includes(filter));
+
+  const useOrbit = enableOrbit && viewMode === "orbit" && filter === "all";
 
   return (
-    <section
-      id="projects"
-      className="py-24 bg-zinc-50 dark:bg-zinc-900/20 relative"
-    >
-      <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-        >
-          {showHeader && (
-            <motion.div variants={fadeInUp} className="mb-16">
-              <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-                <div className="text-center md:text-left">
-                  <h2 className="inline-flex items-center text-3xl font-bold text-zinc-900 dark:text-white md:text-4xl">
-                    <Code className="mr-3 text-emerald-500" />
-                    {t("projects.title")}
-                  </h2>
-                  {showSubtitle && (
-                    <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400 md:mx-0">
-                      {t("projects.subtitle")}
-                    </p>
-                  )}
-                </div>
-
-                {shouldShowViewAll && (
-                  <Link
-                    href="/projects"
-                    className="inline-flex items-center justify-center rounded-full border border-emerald-200 bg-white px-5 py-2.5 text-sm font-semibold text-emerald-600 transition-colors hover:border-emerald-400 hover:bg-emerald-50 dark:border-emerald-500/20 dark:bg-zinc-900 dark:text-emerald-400 dark:hover:border-emerald-500/40 dark:hover:bg-emerald-500/10"
-                  >
-                    {t("projects.viewAll")}
-                    <ArrowRight size={16} className="ml-2" />
-                  </Link>
+    <section id="projects" className="border-b border-hairline py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {showHeader && (
+          <Reveal>
+            <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">
+                  {t("proj.eyebrow")}
+                </p>
+                <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                  {t("proj.title")}
+                </h2>
+                {enableOrbit && (
+                  <p className="mt-1 hidden font-mono text-xs text-muted lg:block">
+                    {t("proj.hoverHint")}
+                  </p>
                 )}
               </div>
-            </motion.div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {enableOrbit && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setViewMode((prev) =>
+                        prev === "orbit" ? "grid" : "orbit",
+                      )
+                    }
+                    className="elevated-pill hidden cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-colors hover:border-[var(--accent)] lg:inline-flex"
+                  >
+                    <span className="accent-dot h-2 w-2 rounded-full" />
+                    <span>
+                      {viewMode === "orbit"
+                        ? t("proj.orbitView")
+                        : t("proj.gridView")}
+                    </span>
+                  </button>
+                )}
+
+                <div
+                  role="tablist"
+                  aria-label={t("proj.title")}
+                  className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"
+                >
+                  {FILTER_OPTIONS.map((opt) => {
+                    const isActive = filter === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setFilter(opt.value)}
+                        className={cn(
+                          "cursor-pointer whitespace-nowrap rounded-lg px-3.5 py-1.5 font-mono text-xs transition-colors",
+                          isActive
+                            ? "accent-btn font-semibold"
+                            : "elevated-pill font-medium hover:border-[var(--accent)]",
+                        )}
+                      >
+                        {opt.labelKey ? t(opt.labelKey) : opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        )}
+
+        <div
+          className={cn(
+            "projects-stage rounded-3xl p-2 sm:p-4",
+            useOrbit ? "is-orbit" : "is-grid",
+          )}
+        >
+          {/* Center Orbital Hub (yang.dev) */}
+          {enableOrbit && (
+            <div className="projects-hub surface-card flex h-24 w-24 flex-col items-center justify-center rounded-3xl border-2 border-[var(--accent)] text-center shadow-2xl">
+              <span className="font-display text-xs font-extrabold tracking-tight">
+                <span className="text-[var(--text-primary)]">
+                  {siteConfig.brandPrefix}
+                </span>
+                <span className="text-[var(--accent)]">
+                  {siteConfig.brandSuffix}
+                </span>
+              </span>
+              <span className="mt-1 font-mono text-[9px] font-bold uppercase tracking-wider text-muted">
+                Hover
+              </span>
+            </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {visibleProjects.map((project) => (
-              <motion.div
-                key={project.id}
-                variants={fadeInUp}
-                onClick={() => router.push(`/projects/${project.id}`)}
-                className="group cursor-pointer rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/10 flex flex-col h-full"
-              >
-                <div className="w-full h-56 overflow-hidden relative">
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10" />
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
-                  />
-                </div>
+          <div className="projects-grid grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProjects.map((project, index) => {
+              const isFeatured = !useOrbit && filter === "all" && index === 0;
+              const preset = ORBIT_PRESETS[index % ORBIT_PRESETS.length];
+              const orbitStyle = {
+                "--orbit-x": `${preset.x}px`,
+                "--orbit-y": `${preset.y}px`,
+                "--orbit-r": `${preset.r}deg`,
+                "--orbit-z": preset.z,
+              } as CSSProperties;
 
-                <div className="p-6 flex-1 flex flex-col">
-                  <div className="mb-3 flex items-center gap-2">
-                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300">
-                      {project.category}
+              return (
+                <SpotlightCard
+                  key={project.id}
+                  role="button"
+                  tabIndex={0}
+                  style={orbitStyle}
+                  onClick={() => setSelectedProject(project)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedProject(project);
+                    }
+                  }}
+                  className={cn(
+                    "project-card group flex cursor-pointer flex-col justify-between rounded-2xl text-left",
+                    isFeatured && "md:col-span-2 lg:col-span-2",
+                  )}
+                >
+                  <div>
+                    <AbstractSvgCover
+                      badge={project.artLabel}
+                      accentColor={project.accentColor}
+                      artClassName="project-art"
+                      className={isFeatured ? "h-48 sm:h-52" : "h-32"}
+                      rightSlot={
+                        <span className="rounded-md border border-hairline bg-[var(--bg-surface)]/85 px-2.5 py-1 font-mono text-[10px] font-semibold opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                          {t("proj.caseStudy")}
+                        </span>
+                      }
+                    />
+
+                    <div className="p-5 pb-3">
+                      <div className="mb-1.5 flex items-center justify-between gap-2 font-mono text-[11px] text-muted">
+                        <span className="uppercase tracking-wider">
+                          {project.categoryLabel}
+                        </span>
+                        <span>{project.period}</span>
+                      </div>
+
+                      <h3
+                        className={cn(
+                          "mb-1 font-display font-bold transition-colors group-hover:text-[var(--accent)]",
+                          isFeatured ? "text-2xl sm:text-3xl" : "text-lg",
+                        )}
+                      >
+                        {project.title}
+                      </h3>
+
+                      <p className="mb-2 font-mono text-xs text-[var(--accent)]">
+                        {project.subtitle[lang]}
+                      </p>
+
+                      <p className="line-clamp-2 text-xs leading-relaxed text-muted">
+                        {project.desc[lang]}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-1 flex items-end justify-between gap-2 px-5 pt-2.5 pb-4">
+                    <div className="flex flex-wrap gap-1">
+                      {project.tech.slice(0, isFeatured ? 6 : 3).map((tech) => (
+                        <span
+                          key={tech}
+                          className="elevated-pill rounded-md px-2 py-0.5 font-mono text-[10px]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <span className="elevated-pill flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)]">
+                      ↗
                     </span>
                   </div>
-                  <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-emerald-500 transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="mb-3 text-sm font-medium text-zinc-500 dark:text-zinc-400">
-                    {project.role}
-                  </p>
-                  <p className="text-zinc-600 dark:text-zinc-400 mb-6 flex-1">
-                    {project.descShort}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mt-auto">
-                    {project.tech.slice(0, 3).map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-xs font-mono px-2 py-1 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.tech.length > 3 && (
-                      <span className="text-xs font-mono px-2 py-1 bg-zinc-100 dark:bg-zinc-800 text-zinc-500 rounded">
-                        +{project.tech.length - 3}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                </SpotlightCard>
+              );
+            })}
           </div>
-        </motion.div>
+        </div>
       </div>
+
+      <ProjectCaseStudyModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        lang={lang}
+        t={t}
+      />
     </section>
   );
 }

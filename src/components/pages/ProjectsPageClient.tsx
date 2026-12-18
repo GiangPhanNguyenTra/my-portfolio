@@ -2,32 +2,31 @@
 
 import { Footer } from "@/components/layout/Footer";
 import { SubpageHeader } from "@/components/layout/SubpageHeader";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { projectsData } from "@/data/projects";
 
 export function ProjectsPageClient() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <SubpageHeader
-        title={t("projects.title")}
-        description={t("projects.subtitle")}
+        title={t("proj.title")}
+        description={t("proj.subtitle")}
       />
 
       <main>
         <ProjectsSection
+          lang={lang}
           t={t}
           projects={projectsData}
-          limit={projectsData.length}
-          showViewAll={false}
-          showSubtitle={false}
-          showHeader={false}
+          enableOrbit={false}
+          showHeader
         />
       </main>
 
-      <Footer t={t} />
+      <Footer t={t} topHref="/" />
     </div>
   );
 }

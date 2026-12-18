@@ -1,21 +1,33 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Heebo, JetBrains_Mono, Poppins } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 
-const inter = Inter({
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const heebo = Heebo({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-heebo",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin", "vietnamese"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Phan Nguyen Tra Giang | Fullstack Developer",
-  description: "Portfolio of Phan Nguyen Tra Giang.",
-  icons: {
-    icon: "/logo1.png",
-    shortcut: "/logo1.png",
-    apple: "/logo1.png",
-  },
+  title: "yang.dev — Phan Nguyen Tra Giang | Software Engineer",
+  description:
+    "Portfolio of Phan Nguyen Tra Giang (yang.dev) — Software Engineer specializing in Fullstack, Mobile, and AI Systems.",
 };
 
 export default function RootLayout({
@@ -25,7 +37,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body
+        className={`${poppins.variable} ${heebo.variable} ${jetbrainsMono.variable} font-sans antialiased`}
+      >
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

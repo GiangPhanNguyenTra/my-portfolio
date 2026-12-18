@@ -1,42 +1,45 @@
-import type { SkillCategory } from "@/types/portfolio";
+import type { OrbitTool, SkillGroup } from "@/types/portfolio";
 
-export const skillsData: SkillCategory[] = [
+export const orbitTools: OrbitTool[] = [
+  { label: "PY", name: "Python / FastAPI" },
+  { label: "JV", name: "Java / Spring" },
+  { label: "TS", name: "TypeScript" },
+  { label: "NX", name: "Next.js" },
+  { label: "RN", name: "React Native" },
+  { label: "SW", name: "Swift" },
+  { label: "PG", name: "PostgreSQL" },
+  { label: "MG", name: "MongoDB" },
+  { label: "AI", name: "RAG / LangGraph" },
+  { label: "DK", name: "Docker / Git" },
+];
+
+export const skillsData: SkillGroup[] = [
   {
-    category: "Core Languages",
-    iconName: "code",
+    id: "languages",
+    category: { en: "Languages", vi: "Ngôn ngữ lập trình" },
     items: ["Python", "Java", "JavaScript", "TypeScript", "HTML", "CSS"],
   },
   {
-    category: "Backend & Architecture",
-    iconName: "terminal",
-    items: ["FastAPI", "Spring Boot", "Flask", "WebSocket", "Redis", "Celery"],
+    id: "frontend-mobile",
+    category: { en: "Frontend & Mobile", vi: "Frontend & Mobile" },
+    items: ["Next.js", "ReactJS", "React Native", "Tailwind CSS", "Swift"],
   },
   {
-    category: "Frontend",
-    iconName: "globe",
-    items: [
-      "Next.js",
-      "ReactJS",
-      "React Native",
-      "Tailwind CSS",
-      "Framer Motion",
-    ],
+    id: "backend-realtime",
+    category: { en: "Backend & Realtime", vi: "Backend & Realtime" },
+    items: ["FastAPI", "Spring Boot", "WebSocket", "Redis Caching", "Celery"],
   },
   {
-    category: "AI & NLP",
-    iconName: "cpu",
+    id: "databases-ai",
+    category: { en: "Databases & AI", vi: "Cơ sở dữ liệu & AI" },
     items: [
-      "LLMs (Llama-3)",
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "SQL Server",
       "RAG Pipeline",
       "LangGraph",
-      "OpenAI Whisper",
-      "Silero TTS",
-      "RoBERTa",
+      "Vector Search",
     ],
-  },
-  {
-    category: "Database & DevOps",
-    iconName: "database",
-    items: ["MySQL", "PostgreSQL", "MongoDB", "Docker", "Nginx"],
   },
 ];

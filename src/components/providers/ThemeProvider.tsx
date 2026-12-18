@@ -1,7 +1,7 @@
 "use client";
 
 import { ThemeProvider as NextThemeProvider } from "next-themes";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 type ThemeProviderProps = {
   children: ReactNode;
@@ -11,7 +11,8 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   return (
     <NextThemeProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
+      storageKey="yang_theme"
       enableSystem={false}
       disableTransitionOnChange
     >

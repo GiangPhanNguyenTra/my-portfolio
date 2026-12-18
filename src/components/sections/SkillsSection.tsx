@@ -1,80 +1,123 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Code, Cpu, Database, Globe, Terminal } from "lucide-react";
-import { skillsData } from "@/data/skills";
-import { fadeInUp, staggerContainer } from "@/lib/utils";
+import { siteConfig } from "@/config/site";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { orbitTools, skillsData } from "@/data/skills";
+import type { Language, OrbitTool } from "@/types/portfolio";
 
 type SkillsSectionProps = {
+  lang: Language;
   t: (key: string) => string;
 };
 
-const iconMap = {
-  code: Code,
-  terminal: Terminal,
-  globe: Globe,
-  cpu: Cpu,
-  database: Database,
-} as const;
+type OrbitRingProps = {
+  tools: OrbitTool[];
+  radius: number;
+  isInner?: boolean;
+};
 
-export function SkillsSection({ t }: SkillsSectionProps) {
+function OrbitRing({ tools, radius, isInner = false }: OrbitRingProps) {
   return (
-    <section
-      id="skills"
-      className="py-24 bg-zinc-50 dark:bg-zinc-900/20 relative"
-    >
-      <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-        >
-          <motion.div variants={fadeInUp} className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-white inline-flex items-center">
-              <Cpu className="text-violet-500 mr-3" />
-              {t("skills.title")}
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skillsData.map((category) => {
-              const Icon = iconMap[category.iconName];
-
-              return (
-                <motion.div
-                  key={category.category}
-                  variants={fadeInUp}
-                  className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-violet-500/50 dark:hover:border-violet-500/50 transition-colors group relative overflow-hidden"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 to-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                  <div className="relative z-10">
-                    <div className="flex items-center space-x-3 mb-6">
-                      <div className="p-2 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-violet-500">
-                        <Icon size={24} />
-                      </div>
-                      <h3 className="text-xl font-bold text-zinc-800 dark:text-zinc-100">
-                        {category.category}
-                      </h3>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      {category.items.map((item) => (
-                        <span
-                          key={item}
-                          className="px-3 py-1 text-sm font-medium rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+    <div className={isInner ? "orbit-track inner-track" : "orbit-track"}>
+      {tools.map((tool, index) => {
+        const angle = (360 / tools.length) * index;
+        return (
+          <div
+            key={tool.label}
+            className="orbit-node"
+            style={{
+              transform: `rotate(${angle}deg) translateX(${radius}px) rotate(-${angle}deg) translate(-50%, -50%)`,
+            }}
+          >
+            <span className="counter">{tool.label}</span>
+            <span className="tip">{tool.name}</span>
           </div>
-        </motion.div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function SkillsSection({ lang, t }: SkillsSectionProps) {
+  const outerTools = orbitTools.slice(0, 5);
+  const innerTools = orbitTools.slice(5);
+
+  return (
+    <section id="skills" className="border-b border-hairline py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Reveal>
+          <SectionHeader
+            eyebrow={t("skills.eyebrow")}
+            title={t("skills.title")}
+            rightSlot={
+              <p className="max-w-md text-sm text-muted">
+                {t("skills.subtitle")}
+              </p>
+            }
+          />
+        </Reveal>
+
+        <div className="grid items-start gap-6 lg:grid-cols-12">
+          {/* Left: Interactive Orbiting Toolkit */}
+          <Reveal className="surface-card rounded-3xl p-6 sm:p-8 lg:col-span-5">
+            <h3 className="mb-1 font-display text-xl font-bold">
+              {t("skills.toolkitTitle")}
+            </h3>
+            <p className="mb-6 font-mono text-xs text-muted">
+              {t("skills.toolkitSub")}
+            </p>
+
+            <div className="tool-orbit" aria-label={t("skills.toolkitTitle")}>
+              <div className="orbit-ring" />
+              <div className="orbit-ring inner" />
+
+              <OrbitRing tools={outerTools} radius={138} />
+              <OrbitRing tools={innerTools} radius={84} isInner />
+
+              <div className="surface-card absolute top-1/2 left-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full text-center shadow-md hover:translate-y-[-50%]">
+                <span className="font-display text-sm font-bold">
+                  <span className="text-[var(--text-primary)]">
+                    {siteConfig.brandPrefix}
+                  </span>
+                  <span className="text-[var(--accent)]">
+                    {siteConfig.brandSuffix}
+                  </span>
+                </span>
+                <span className="font-mono text-[10px] text-muted">
+                  {t("skills.orbitSummary")}
+                </span>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Right: Spotlight Capability Cards */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            {skillsData.map((group, index) => (
+              <Reveal key={group.id} delay={index * 0.05}>
+                <SpotlightCard className="h-full rounded-2xl p-6">
+                  <div className="mb-4 flex items-center gap-2">
+                    <span className="accent-dot h-2.5 w-2.5 rounded-sm" />
+                    <h3 className="font-display text-base font-bold">
+                      {group.category[lang]}
+                    </h3>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="elevated-pill rounded-lg px-3 py-1 font-mono text-xs"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

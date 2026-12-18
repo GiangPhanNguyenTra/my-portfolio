@@ -1,173 +1,292 @@
-import type { Project } from "@/types/portfolio";
+import type { ProjectItem } from "@/types/portfolio";
 
-export const projectsData: Project[] = [
+export const projectsData: ProjectItem[] = [
   {
-    id: "ride-hailing",
-    title: "Ride-Hailing Dispatch System",
-    role: "Backend Developer",
-    category: "Backend Optimization",
-    badge: "High-Concurrency Dispatch",
-    descShort:
-      "Matching drivers in < 5 seconds using KDTree and ThreadPoolExecutor.",
-    descLong:
-      "A high-performance Proof of Concept (PoC) for a ride-hailing dispatch system. It utilizes KDTree spatial indexing and multi-threading (ThreadPoolExecutor) to handle thousands of concurrent driver-matching requests, ensuring matches in under 5 seconds even under heavy load.",
-    overview:
-      "This project focused on solving one critical problem in ride-hailing products: assigning the nearest available driver under heavy concurrency without degrading latency. I built the backend architecture, optimized geo-search logic, and tuned the asynchronous pipeline to hit a consistent matching SLA.",
-    tech: ["Python", "FastAPI", "KDTree", "ThreadPoolExecutor", "Redis"],
-    features: [
-      "Spatial indexing for fast geolocation queries",
-      "Concurrent request handling",
-      "Real-time state management",
-      "Sub-5 second matching SLA",
-    ],
+    id: "wordwise",
+    tags: ["ai", "fullstack", "mobile"],
+    categoryLabel: "AI Integration",
+    title: "WordWise AI Ecosystem",
+    subtitle: {
+      en: "Fullstack AI Developer · Multi-Agent Chatbot & Pronunciation",
+      vi: "Fullstack AI Developer · Multi-Agent Chatbot & Chấm phát âm",
+    },
+    period: "9/2025 – 12/2025",
+    role: {
+      en: "Fullstack Developer · Team of 2",
+      vi: "Fullstack Developer · Nhóm 2 người",
+    },
+    accentColor: "#F5B301",
+    artLabel: "AI · LANGGRAPH · WHISPER",
+    desc: {
+      en: "Fullstack AI learning platform spanning Web, Mobile, Extension, Spring Boot Core Service, and FastAPI AI microservices with RAG chatbot and pronunciation scoring.",
+      vi: "Nền tảng học tập AI đa nền tảng gồm Web, Mobile, Extension, Spring Boot Core và các microservices AI (chatbot RAG, chấm phát âm bằng Whisper).",
+    },
+    overview: {
+      en: "Built across Web (Next.js), Mobile (React Native), Browser Extension, Spring Boot Core Service, and FastAPI AI microservices. Integrated LangGraph stateful agents, MongoDB Atlas Vector Search, OpenAI Whisper, DTW, Levenshtein Distance, KeyBERT, and CEFR filtering for end-to-end vocabulary acquisition.",
+      vi: "Xây dựng trọn vẹn trên Web (Next.js), Mobile (React Native), Browser Extension, Spring Boot Core Service và FastAPI AI microservices. Tích hợp LangGraph, MongoDB Atlas Vector Search, OpenAI Whisper, DTW, Levenshtein Distance, KeyBERT và lọc CEFR để tối ưu quy trình học từ vựng.",
+    },
+    features: {
+      en: [
+        "Cross-platform vocabulary sync across Web, Mobile & Browser Extension",
+        "LangGraph multi-agent conversational assistant powered by RAG",
+        "Speech pronunciation scoring using Whisper + Dynamic Time Warping (DTW)",
+        "Automated news vocabulary extraction with KeyBERT & CEFR level filtering",
+      ],
+      vi: [
+        "Đồng bộ từ vựng đa nền tảng giữa Web, Mobile và Browser Extension",
+        "Trợ lý hội thoại đa tác tử LangGraph kết hợp RAG",
+        "Chấm điểm phát âm bằng OpenAI Whisper + Dynamic Time Warping (DTW)",
+        "Trích xuất từ vựng tự động từ bài báo với KeyBERT & phân loại CEFR",
+      ],
+    },
     highlights: [
-      { label: "Role", value: "Backend Developer" },
-      { label: "Focus", value: "Dispatch latency optimization" },
-      { label: "Outcome", value: "P99 matching down to 3.8 seconds" },
-      { label: "Scale", value: "Thousands of concurrent requests" },
+      { label: { en: "Architecture", vi: "Kiến trúc" }, value: "5 Services" },
+      { label: { en: "AI Stack", vi: "Công nghệ AI" }, value: "LangGraph + Whisper" },
     ],
-    screenshots: [
-      {
-        src: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop",
-        alt: "Ride-hailing routing concept",
-        caption: "Core matching flow designed for low-latency geospatial lookup.",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=2070&auto=format&fit=crop",
-        alt: "Traffic data visualization",
-        caption: "Simulation scenarios used to validate dispatch behavior under load.",
-      },
-    ],
-    link: "https://github.com/GiangPhanNguyenTra/Demo_MatchingDriver",
-    image:
-      "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop",
+    tech: ["Next.js", "React Native", "Spring Boot", "FastAPI", "LangGraph", "Whisper"],
+    github: "https://github.com/GiangPhanNguyenTra/wordwise-chatbot",
   },
   {
-    id: "price-calculator",
-    title: "Dynamic Price Calculator",
-    role: "Backend Developer",
-    category: "Pricing Engine",
-    badge: "Real-Time Fare Logic",
-    descShort:
-      "Dynamic pricing for 10,000 trips in < 3s based on supply/demand.",
-    descLong:
-      "An advanced pricing engine simulating complex ride-hailing economics. It calculates dynamic surge pricing for up to 10,000 simultaneous trip requests in under 3 seconds by analyzing real-time supply vs demand, simulated weather conditions, and traffic density.",
-    overview:
-      "I designed this pricing service to model realistic ride-hailing economics while staying efficient enough for high request volume. The main challenge was combining multiple business signals without turning the calculation pipeline into a bottleneck.",
-    tech: ["Python", "Pandas", "NumPy", "FastAPI", "Celery"],
-    features: [
-      "High-throughput data processing",
-      "Multi-variable dynamic pricing algorithm",
-      "Asynchronous task queues",
-      "Stress-tested for 10k concurrent trips",
-    ],
+    id: "ride-hailing",
+    tags: ["backend"],
+    categoryLabel: "Backend Optimization",
+    title: "Ride-Hailing Dispatch System",
+    subtitle: {
+      en: "Backend Developer · High-Throughput Driver Matching",
+      vi: "Backend Developer · Tối ưu ghép nối tài xế",
+    },
+    period: "2025",
+    role: { en: "Backend Developer", vi: "Backend Developer" },
+    accentColor: "#FED053",
+    artLabel: "KDTREE · < 5s MATCHING",
+    desc: {
+      en: "Matching drivers in under 5 seconds using spatial KDTree indexing and concurrent ThreadPoolExecutor pipelines.",
+      vi: "Ghép nối tài xế dưới 5 giây bằng cấu trúc dữ liệu không gian KDTree và xử lý song song ThreadPoolExecutor.",
+    },
+    overview: {
+      en: "Solved low-latency nearest-driver assignment under heavy concurrency by keeping an in-memory KDTree spatial index combined with non-blocking ThreadPoolExecutor workers and Redis state locking, bringing P99 matching latency down to 3.8s.",
+      vi: "Giải quyết bài toán tìm tài xế gần nhất khi tải đồng thời cao bằng cách duy trì chỉ mục không gian KDTree trong bộ nhớ kết hợp ThreadPoolExecutor và khóa trạng thái Redis, giảm P99 latency xuống còn 3.8 giây.",
+    },
+    features: {
+      en: [
+        "O(log N) spatial driver lookup using in-memory KDTree",
+        "Concurrent dispatch pipeline with ThreadPoolExecutor",
+        "Atomic driver reservation with Redis locking",
+        "P99 matching latency reduced to 3.8s under load",
+      ],
+      vi: [
+        "Truy vấn vị trí O(log N) bằng KDTree trong bộ nhớ",
+        "Pipeline ghép nối song song với ThreadPoolExecutor",
+        "Giữ chỗ tài xế an toàn bằng cơ chế khóa Redis",
+        "Giảm độ trễ P99 xuống 3.8 giây dưới tải cao",
+      ],
+    },
     highlights: [
-      { label: "Role", value: "Backend Developer" },
-      { label: "Focus", value: "Surge pricing logic" },
-      { label: "Outcome", value: "10,000 requests processed under 3 seconds" },
-      { label: "Signals", value: "Supply, demand, weather, traffic" },
+      { label: { en: "P99 Latency", vi: "Độ trễ P99" }, value: "3.8 seconds" },
+      { label: { en: "Algorithm", vi: "Thuật toán" }, value: "KDTree Spatial Index" },
     ],
-    screenshots: [
-      {
-        src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
-        alt: "Pricing dashboard",
-        caption: "Pricing engine output modeled around supply-demand imbalance.",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop",
-        alt: "Analytics workspace",
-        caption: "Stress tests and scenario analysis for large trip batches.",
-      },
+    tech: ["Python", "FastAPI", "KDTree", "ThreadPoolExecutor", "Redis"],
+    github: "https://github.com/GiangPhanNguyenTra/Demo_MatchingDriver",
+  },
+  {
+    id: "dynamic-pricing",
+    tags: ["backend", "ai"],
+    categoryLabel: "Pricing Engine",
+    title: "Dynamic Price Calculator",
+    subtitle: {
+      en: "Backend Developer · Real-Time Supply/Demand Pricing",
+      vi: "Backend Developer · Tính giá động theo cung cầu",
+    },
+    period: "2025",
+    role: { en: "Backend Developer", vi: "Backend Developer" },
+    accentColor: "#F5B301",
+    artLabel: "10,000 TRIPS · < 3s",
+    desc: {
+      en: "Dynamic pricing engine computing fares for 10,000 trips in under 3 seconds based on live supply and demand signals.",
+      vi: "Engine tính giá động xử lý 10.000 chuyến trong chưa đầy 3 giây dựa trên dữ liệu cung/cầu thực tế.",
+    },
+    overview: {
+      en: "Vectorized multi-factor surge pricing engine modeling real-time driver supply, passenger demand, weather conditions, and traffic density across 10,000 simultaneous trip requests without creating a compute bottleneck.",
+      vi: "Engine tính giá surge đa biến được vector hóa bằng NumPy & Pandas, tổng hợp tín hiệu cung/cầu tài xế, thời tiết và mật độ giao thông cho 10.000 yêu cầu đồng thời trong chưa tới 3 giây.",
+    },
+    features: {
+      en: [
+        "Vectorized NumPy/Pandas fare calculation for 10k concurrent trips",
+        "Multi-signal weighting: supply, demand, weather & traffic",
+        "Asynchronous batch processing with FastAPI & Celery",
+      ],
+      vi: [
+        "Tính toán vector hóa với NumPy/Pandas cho 10.000 chuyến đồng thời",
+        "Tổng hợp đa tín hiệu: cung, cầu, thời tiết & giao thông",
+        "Xử lý hàng đợi bất đồng bộ với FastAPI & Celery",
+      ],
+    },
+    highlights: [
+      { label: { en: "Throughput", vi: "Thông lượng" }, value: "10,000 trips < 3s" },
+      { label: { en: "Engine", vi: "Công nghệ" }, value: "Vectorized NumPy" },
     ],
-    link: "https://github.com/GiangPhanNguyenTra/Demo_PriceCalculator",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
+    tech: ["Python", "Pandas", "NumPy", "FastAPI", "Celery"],
+    github: "https://github.com/GiangPhanNguyenTra/Demo_PriceCalculator",
   },
   {
     id: "toxic-comment",
+    tags: ["ai"],
+    categoryLabel: "Machine Learning",
     title: "Toxic Comment Classification",
-    role: "Machine Learning Engineer",
-    category: "Machine Learning",
-    badge: "RoBERTa Fine-Tuning",
-    descShort:
-      "Fine-tuned RoBERTa achieving 98.97% ROC-AUC with mixed precision.",
-    descLong:
-      "An NLP pipeline built to identify and classify multiple types of toxic online behavior. By fine-tuning a pre-trained RoBERTa model and utilizing mixed precision training (FP16), the system achieves an outstanding 98.97% ROC-AUC score while maintaining efficient inference times.",
-    overview:
-      "This project explored how to deliver strong toxicity detection without wasting GPU resources. I handled data preprocessing, training setup, mixed precision tuning, and evaluation pipelines to improve both model quality and training efficiency.",
-    tech: [
-      "PyTorch",
-      "HuggingFace Transformers",
-      "RoBERTa",
-      "Pandas",
-      "Scikit-Learn",
-    ],
-    features: [
-      "Multi-label text classification",
-      "FP16 Mixed Precision Training",
-      "Custom dataset preprocessing",
-      "High-accuracy validation metrics",
-    ],
+    subtitle: {
+      en: "Machine Learning Engineer · Fine-tuned RoBERTa",
+      vi: "Machine Learning Engineer · Fine-tune RoBERTa",
+    },
+    period: "2025",
+    role: { en: "Machine Learning Engineer", vi: "Machine Learning Engineer" },
+    accentColor: "#FED053",
+    artLabel: "98.97% ROC-AUC",
+    desc: {
+      en: "Fine-tuned RoBERTa transformer achieving 98.97% ROC-AUC with mixed-precision training for automated content moderation.",
+      vi: "Fine-tune mô hình RoBERTa đạt 98.97% ROC-AUC với mixed precision phục vụ kiểm duyệt bình luận tự động.",
+    },
+    overview: {
+      en: "Multi-label NLP toxicity classifier built with HuggingFace Transformers and PyTorch FP16 mixed-precision training (`autocast`), reducing GPU VRAM footprint by ~45% while preserving a 98.97% ROC-AUC validation score.",
+      vi: "Hệ thống phân loại bình luận độc hại đa nhãn sử dụng HuggingFace Transformers và PyTorch FP16 mixed precision (`autocast`), giảm ~45% VRAM GPU nhưng vẫn giữ nguyên độ chính xác 98.97% ROC-AUC.",
+    },
+    features: {
+      en: [
+        "Multi-label toxicity classification across 6 moderation categories",
+        "FP16 Mixed Precision Training cutting VRAM usage by ~45%",
+        "Reproducible preprocessing and ROC-AUC evaluation pipeline",
+      ],
+      vi: [
+        "Phân loại đa nhãn theo 6 nhóm nội dung độc hại",
+        "Huấn luyện FP16 Mixed Precision giảm ~45% bộ nhớ VRAM",
+        "Pipeline tiền xử lý và đánh giá ROC-AUC nhất quán",
+      ],
+    },
     highlights: [
-      { label: "Role", value: "Machine Learning Engineer" },
-      { label: "Focus", value: "Text toxicity detection" },
-      { label: "Outcome", value: "98.97% ROC-AUC" },
-      { label: "Optimization", value: "45% lower VRAM usage with FP16" },
+      { label: { en: "Validation", vi: "Độ chính xác" }, value: "98.97% ROC-AUC" },
+      { label: { en: "Optimization", vi: "Tối ưu" }, value: "-45% VRAM (FP16)" },
     ],
-    screenshots: [
-      {
-        src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070&auto=format&fit=crop",
-        alt: "Code on screen",
-        caption: "Training pipeline for multi-label toxicity classification.",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1507146426996-ef05306b995a?q=80&w=2070&auto=format&fit=crop",
-        alt: "Model evaluation charts",
-        caption: "Evaluation focused on strong metrics without sacrificing throughput.",
-      },
-    ],
-    link: "https://github.com/GiangPhanNguyenTra/multi-toxic-text-detection",
-    image:
-      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070&auto=format&fit=crop",
+    tech: ["PyTorch", "HuggingFace", "RoBERTa", "NLP"],
+    github: "https://github.com/GiangPhanNguyenTra/multi-toxic-text-detection",
   },
   {
-    id: "wordwise",
-    title: "WordWise AI Ecosystem",
-    role: "Fullstack AI Developer",
-    category: "AI Integration",
-    badge: "Language Learning Platform",
-    descShort: "Multi-Agent Chatbot, AI Pronunciation Scoring, Core Dashboard.",
-    descLong:
-      "A comprehensive AI ecosystem for language learning. Features a Multi-Agent chatbot powered by LangGraph to simulate complex conversations, and an advanced pronunciation scoring system utilizing OpenAI Whisper and Dynamic Time Warping (DTW) algorithm for precise phoneme-level feedback.",
-    overview:
-      "WordWise combined multiple AI capabilities into one language-learning experience. I worked across backend services, AI orchestration, and product-facing interfaces to connect conversation agents, speech scoring, and learning analytics in one ecosystem.",
-    tech: ["LangGraph", "Llama-3", "Whisper", "React", "FastAPI", "MongoDB"],
-    features: [
-      "Stateful multi-agent conversations",
-      "Audio processing & ASR",
-      "DTW-based pronunciation scoring",
-      "Full-stack dashboard integration",
-    ],
+    id: "edukit",
+    tags: ["fullstack"],
+    categoryLabel: "EdTech Workspace",
+    title: "Edukit Teacher Workspace",
+    subtitle: {
+      en: "Fullstack Developer · Classroom & Lesson Management",
+      vi: "Fullstack Developer · Không gian làm việc cho giáo viên",
+    },
+    period: "2026",
+    role: { en: "Fullstack Developer", vi: "Fullstack Developer" },
+    accentColor: "#F5B301",
+    artLabel: "CLASSROOM · WORKSPACE",
+    desc: {
+      en: "Centralized workspace helping teachers organize lesson plans, track student progress, and manage classroom resources cleanly.",
+      vi: "Nền tảng tập trung giúp giáo viên quản lý giáo án, theo dõi tiến độ học tập và tài nguyên lớp học trực quan.",
+    },
+    overview: {
+      en: "Designed a clean, high-clarity EdTech workspace for instructors to structure syllabi, track student milestones, and manage teaching materials in one unified interface.",
+      vi: "Thiết kế không gian làm việc EdTech rõ ràng giúp giáo viên sắp xếp giáo án, theo dõi tiến độ học viên và quản lý tài liệu giảng dạy trên cùng một nền tảng.",
+    },
+    features: {
+      en: [
+        "Structured lesson plan & syllabus organizer",
+        "Student progress tracking & milestone views",
+        "Fast resource tagging and classroom templates",
+      ],
+      vi: [
+        "Tổ chức giáo án và lộ trình bài giảng trực quan",
+        "Theo dõi tiến độ học viên theo từng cột mốc",
+        "Phân loại tài nguyên và biểu mẫu lớp học nhanh chóng",
+      ],
+    },
     highlights: [
-      { label: "Role", value: "Fullstack AI Developer" },
-      { label: "Focus", value: "Conversational AI + speech scoring" },
-      { label: "Outcome", value: "Unified AI ecosystem for learners" },
-      { label: "Stack", value: "LangGraph, Whisper, FastAPI, React" },
+      { label: { en: "Domain", vi: "Lĩnh vực" }, value: "EdTech SaaS" },
+      { label: { en: "Stack", vi: "Công nghệ" }, value: "Next.js + PostgreSQL" },
     ],
-    screenshots: [
-      {
-        src: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1965&auto=format&fit=crop",
-        alt: "AI interface concept",
-        caption: "Core dashboard bringing agents, learning flow, and analytics together.",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop",
-        alt: "Language app collaboration",
-        caption: "A product direction centered on feedback loops for pronunciation and fluency.",
-      },
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+  },
+  {
+    id: "lumi-reader",
+    tags: ["mobile"],
+    categoryLabel: "Android Mobile App",
+    title: "Lumi Reader",
+    subtitle: {
+      en: "Mobile Developer · Book Reading App (Kotlin & Java)",
+      vi: "Mobile Developer · Ứng dụng đọc sách (Kotlin & Java)",
+    },
+    period: "2025",
+    role: { en: "Android Developer", vi: "Android Developer" },
+    accentColor: "#FED053",
+    artLabel: "KOTLIN · JAVA · READER",
+    desc: {
+      en: "Clean Android book-reading app built with Kotlin and Java featuring bookmarks, reading progress sync, and customizable night mode.",
+      vi: "Ứng dụng đọc sách Android xây dựng bằng Kotlin & Java với tính năng đánh dấu trang, đồng bộ tiến độ và chế độ đọc ban đêm.",
+    },
+    overview: {
+      en: "Native Android reading experience crafted with Kotlin and Java, prioritizing distraction-free typography, instant chapter bookmarking, offline SQLite persistence, and adaptive night reading themes.",
+      vi: "Ứng dụng đọc sách Android native viết bằng Kotlin và Java, tối ưu trải nghiệm chữ rõ nét, đánh dấu chương tức thì, lưu trữ offline với SQLite và giao diện đọc ban đêm dịu mắt.",
+    },
+    features: {
+      en: [
+        "Distraction-free reader with customizable font size & night mode",
+        "Instant bookmarks & persistent reading position",
+        "Offline library storage backed by SQLite",
+      ],
+      vi: [
+        "Giao diện đọc tập trung, tùy chỉnh cỡ chữ & chế độ ban đêm",
+        "Đánh dấu trang nhanh & lưu vị trí đọc tự động",
+        "Lưu trữ thư viện offline bằng SQLite",
+      ],
+    },
+    highlights: [
+      { label: { en: "Platform", vi: "Nền tảng" }, value: "Native Android" },
+      { label: { en: "Storage", vi: "Lưu trữ" }, value: "Offline SQLite" },
     ],
-    link: "https://github.com/GiangPhanNguyenTra/wordwise-chatbot",
-    image:
-      "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1965&auto=format&fit=crop",
+    tech: ["Kotlin", "Java", "Android SDK", "SQLite"],
+  },
+  {
+    id: "studybuddy",
+    tags: ["fullstack"],
+    categoryLabel: "Social Platform",
+    title: "StudyBuddy",
+    subtitle: {
+      en: "Student Connection & Study Group Platform",
+      vi: "Nền tảng kết nối sinh viên & nhóm học tập",
+    },
+    period: "4/2025 – 6/2025",
+    role: {
+      en: "Fullstack Developer · Team of 2",
+      vi: "Fullstack Developer · Nhóm 2 người",
+    },
+    accentColor: "#F5B301",
+    artLabel: "SPRING · NEO4J · KAFKA",
+    desc: {
+      en: "Fullstack platform helping UIT students discover study partners and manage groups, featuring Spring Boot microservices, graph-based recommendations, Kafka events, and Redis caching.",
+      vi: "Nền tảng giúp sinh viên UIT tìm bạn học và quản lý nhóm học tập, kiến trúc microservices Spring Boot, gợi ý theo social graph, Kafka và Redis.",
+    },
+    overview: {
+      en: "Built responsive Next.js collaboration views (profiles, feeds, study groups, real-time chat, recommendations) connected to Spring Boot microservices, Neo4j social-graph matching, Kafka event streams, and Redis caching.",
+      vi: "Xây dựng giao diện cộng tác responsive bằng Next.js (hồ sơ, bài viết, nhóm học, chat, gợi ý) kết nối với Spring Boot microservices, thuật toán gợi ý đồ thị Neo4j, Kafka và Redis.",
+    },
+    features: {
+      en: [
+        "Spring Boot microservices for users, posts, friends, groups & chat",
+        "Neo4j social graph recommendations by shared interests, schedule & location",
+        "Event-driven notifications via Apache Kafka & Redis caching",
+      ],
+      vi: [
+        "Spring Boot microservices cho người dùng, bài viết, bạn bè, nhóm & chat",
+        "Gợi ý bạn học qua Neo4j theo sở thích, lịch học và vị trí",
+        "Thông báo theo sự kiện với Apache Kafka & tăng tốc bằng Redis",
+      ],
+    },
+    highlights: [
+      { label: { en: "Graph Engine", vi: "Đồ thị" }, value: "Neo4j Social Graph" },
+      { label: { en: "Messaging", vi: "Sự kiện" }, value: "Kafka + Redis" },
+    ],
+    tech: ["Next.js", "Spring Boot", "Neo4j", "Kafka", "Redis", "Docker"],
+    github: "https://github.com/NguyenTanDung-2004/UIT-Network",
   },
 ];

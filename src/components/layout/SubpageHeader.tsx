@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Globe, Moon, Sun } from "lucide-react";
+import { ArrowLeft, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { useMounted } from "@/hooks/useMounted";
 import type { ThemeMode } from "@/types/portfolio";
 
@@ -11,74 +13,81 @@ type SubpageHeaderProps = {
   title: string;
   description: string;
   backHref?: string;
+  backLabel?: string;
 };
 
 export function SubpageHeader({
   title,
   description,
   backHref = "/",
+  backLabel,
 }: SubpageHeaderProps) {
   const { lang, toggleLang, t } = useLanguage();
   const { theme, resolvedTheme, setTheme } = useTheme();
   const mounted = useMounted();
 
   const effectiveTheme =
-    ((resolvedTheme ?? theme ?? "dark") as ThemeMode) || "dark";
+    ((resolvedTheme ?? theme ?? "light") as ThemeMode) || "light";
 
   const toggleTheme = () => {
     setTheme(effectiveTheme === "dark" ? "light" : "dark");
   };
 
   return (
-    <header className="sticky top-0 left-0 z-50 border-b border-zinc-200/50 bg-zinc-50/85 backdrop-blur-lg dark:border-white/10 dark:bg-zinc-950/85">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-5 md:flex-row md:items-end md:justify-between">
-        <div>
-          <Link
-            href={backHref}
-            className="mb-5 inline-flex items-center text-sm font-medium text-zinc-600 transition-colors hover:text-emerald-500 dark:text-zinc-400 dark:hover:text-emerald-400"
-          >
-            <span className="mr-3 flex h-9 w-9 items-center justify-center rounded-full bg-zinc-200 transition-colors dark:bg-zinc-800">
-              <ArrowLeft size={16} />
-            </span>
-            {t("common.backHome")}
-          </Link>
+    <>
+      <ScrollProgressBar />
+      <header className="sticky top-0 z-40 border-b border-hairline bg-[var(--bg-primary)]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+          <div className="flex items-center gap-4">
+            <BrandLogo href="/" />
+            <Link
+              href={backHref}
+              className="elevated-pill inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs transition-colors hover:border-[var(--accent)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{backLabel ?? t("common.backHome")}</span>
+            </Link>
+          </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-white md:text-5xl">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label="Toggle language"
+              className="elevated-pill cursor-pointer rounded-lg px-2.5 py-1.5 font-mono text-xs font-bold uppercase transition-colors hover:border-[var(--accent)]"
+            >
+              {lang.toUpperCase()}
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle dark mode"
+              className="elevated-pill cursor-pointer rounded-lg p-2 transition-colors hover:border-[var(--accent)]"
+            >
+              {mounted ? (
+                effectiveTheme === "dark" ? (
+                  <Sun className="h-4 w-4" />
+                ) : (
+                  <Moon className="h-4 w-4" />
+                )
+              ) : (
+                <span className="block h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className="border-b border-hairline hero-dot-grid py-10 sm:py-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-5xl">
             {title}
           </h1>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
             {description}
           </p>
         </div>
-
-        <div className="flex items-center space-x-3 self-start md:self-auto">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="rounded-full p-2 text-zinc-600 transition-colors hover:bg-zinc-200 dark:text-zinc-300 dark:hover:bg-zinc-800"
-            aria-label="Toggle theme"
-          >
-            {mounted ? (
-              effectiveTheme === "dark" ? (
-                <Sun size={18} />
-              ) : (
-                <Moon size={18} />
-              )
-            ) : (
-              <span className="block h-[18px] w-[18px]" aria-hidden="true" />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={toggleLang}
-            className="flex items-center space-x-1 rounded-full p-2 text-xs font-semibold uppercase text-zinc-600 transition-colors hover:bg-zinc-200 dark:text-zinc-300 dark:hover:bg-zinc-800"
-            aria-label="Toggle language"
-          >
-            <Globe size={16} />
-            <span>{lang}</span>
-          </button>
-        </div>
       </div>
-    </header>
+    </>
   );
 }

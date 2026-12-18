@@ -1,15 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  Briefcase,
-  Building2,
-  Calendar,
-  ChevronRight,
-  GraduationCap,
-} from "lucide-react";
-import { experiences } from "@/data/experience";
-import { fadeInUp, staggerContainer } from "@/lib/utils";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { experienceData } from "@/data/experience";
+import { cn } from "@/lib/utils";
 import type { Language } from "@/types/portfolio";
 
 type ExperienceSectionProps = {
@@ -18,83 +14,101 @@ type ExperienceSectionProps = {
 };
 
 export function ExperienceSection({ lang, t }: ExperienceSectionProps) {
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 70%", "end 65%"],
+  });
+
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
   return (
-    <section
-      id="experience"
-      className="py-24 bg-white dark:bg-zinc-950 relative overflow-hidden"
-    >
-      <div className="absolute top-0 right-0 h-[31.25rem] w-[31.25rem] rounded-full bg-cyan-500/5 blur-[100px] pointer-events-none dark:bg-cyan-500/5" />
-      <div className="absolute bottom-0 left-0 h-[31.25rem] w-[31.25rem] rounded-full bg-emerald-500/5 blur-[100px] pointer-events-none dark:bg-emerald-500/5" />
+    <section id="experience" className="border-b border-hairline py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Reveal>
+          <SectionHeader
+            eyebrow={t("exp.eyebrow")}
+            title={t("exp.title")}
+            className="mb-12"
+          />
+        </Reveal>
 
-      <div className="max-w-5xl mx-auto px-6 relative z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={staggerContainer}
-        >
-          <motion.div variants={fadeInUp} className="text-center mb-20">
-            <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-white inline-flex items-center">
-              <Briefcase className="text-cyan-500 mr-3" />
-              {t("exp.title")}
-            </h2>
-          </motion.div>
+        <div ref={timelineRef} className="relative pl-6 sm:pl-10">
+          {/* Scroll-linked Vertical Rail */}
+          <div
+            aria-hidden="true"
+            className="absolute top-2 bottom-2 left-2 w-0.5 rounded-full bg-[var(--border-subtle)] sm:left-3"
+          >
+            <motion.div
+              style={{ scaleY }}
+              className="h-full w-full origin-top rounded-full bg-[var(--accent)]"
+            />
+          </div>
 
-          <div className="relative border-l-2 border-zinc-200 dark:border-zinc-800 ml-4 md:ml-8">
-            {experiences.map((exp, index) => {
-              const isWork = exp.id === "work";
-              const color = exp.color === "cyan" ? "cyan" : "emerald";
-              const NodeIcon = isWork ? Building2 : GraduationCap;
-
-              return (
-                <motion.div
-                  key={exp.id}
-                  variants={fadeInUp}
-                  className={`${index === 0 ? "mb-16" : ""} relative pl-8 md:pl-12 group`}
-                >
-                  <div
-                    className={`absolute -left-[0.6875rem] top-1 h-5 w-5 rounded-full ${color === "cyan" ? "bg-cyan-500 shadow-[0_0_15px_rgba(6,182,212,0.6)]" : "bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.6)]"} border-4 border-white dark:border-zinc-950 group-hover:scale-125 transition-transform duration-300`}
+          <div className="space-y-8">
+            {experienceData.map((exp, index) => (
+              <Reveal key={exp.id} delay={index * 0.06}>
+                <article className="surface-card relative rounded-2xl p-6 sm:p-7">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute top-8 -left-[22px] h-3.5 w-3.5 rounded-full border-2 border-[var(--bg-primary)] bg-[var(--accent)] sm:-left-[34px]",
+                      exp.current && "timeline-pulse",
+                    )}
                   />
 
-                  <div
-                    className={`bg-zinc-50 dark:bg-zinc-900/40 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 p-6 md:p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ${color === "cyan" ? "hover:border-cyan-500/30" : "hover:border-emerald-500/30"}`}
-                  >
-                    <div className="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
-                      <div>
-                        <h3
-                          className={`text-2xl font-bold text-zinc-900 dark:text-white transition-colors ${color === "cyan" ? "group-hover:text-cyan-500" : "group-hover:text-emerald-500"}`}
-                        >
-                          {exp.title[lang]}
+                  <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <h3 className="font-display text-xl font-bold">
+                          {exp.company}
                         </h3>
-                        <div className="flex items-center text-zinc-600 dark:text-zinc-400 mt-1 font-medium">
-                          <NodeIcon size={16} className="mr-2" /> {exp.org}
-                        </div>
+                        {exp.current && (
+                          <span className="rounded-md bg-[var(--accent)] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[var(--accent-ink)]">
+                            {t("exp.current")}
+                          </span>
+                        )}
                       </div>
-
-                      <div
-                        className={`inline-flex items-center px-3 py-1 rounded-full font-mono text-sm border whitespace-nowrap w-fit ${color === "cyan" ? "bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-100 dark:border-cyan-500/20" : "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-500/20"}`}
-                        >
-                          <Calendar size={14} className="mr-2" />
-                          {exp.from} - {exp.toCurrent ? t("exp.current") : exp.to}
-                      </div>
+                      <p className="mt-0.5 font-mono text-sm text-muted">
+                        {exp.role[lang]}
+                      </p>
                     </div>
 
-                    <ul className="space-y-3 text-zinc-600 dark:text-zinc-400 mt-6">
-                      {exp.items[lang].map((item) => (
-                        <li key={item} className="flex items-start">
-                          <ChevronRight
-                            className={`w-5 h-5 shrink-0 mr-2 ${color === "cyan" ? "text-cyan-500" : "text-emerald-500"}`}
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="flex flex-col gap-1 sm:items-end">
+                      <span className="elevated-pill rounded-lg px-3 py-1 font-mono text-xs">
+                        {exp.period[lang]}
+                      </span>
+                      {exp.link && (
+                        <a
+                          href={exp.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-xs text-muted underline transition-colors hover:text-[var(--text-primary)]"
+                        >
+                          ↗ {exp.linkLabel ?? exp.link}
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </motion.div>
-              );
-            })}
+
+                  <ul className="space-y-2.5 text-sm leading-relaxed text-muted">
+                    {exp.bullets[lang].map((bullet) => (
+                      <li key={bullet} className="flex gap-2.5">
+                        <span className="accent-dot mt-2 h-1.5 w-1.5 shrink-0 rounded-full" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+            ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
